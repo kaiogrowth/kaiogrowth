@@ -25,21 +25,27 @@ const semaines = calendrier.weeks.map((s) => s.contributionDays.reduce((somme, j
 const jours = calendrier.weeks.flatMap((s) => s.contributionDays);
 const mois = (date) => new Date(date).toLocaleDateString("fr-FR", { month: "short", year: "numeric", timeZone: "UTC" });
 
-/* Mêmes mesures que outils/fabriquer.py : 782 px de large à partir de x = 32, 120 px de haut, le pied à y = 240. */
-const [x0, large, haut, pied, ecart] = [32, 782, 120, 240, 3];
-const pas = (large + ecart) / semaines.length, max = Math.max(...semaines, 1);
-const barres = semaines
-  .map((n, i) => {
-    const h = n ? Math.max(2, Math.round((n / max) * haut)) : 2;
-    const couleur = !n ? "#1b2c52" : n >= 0.44 * max ? "#b7c9e9" : "#4f82e3";
-    return `<rect x="${(x0 + i * pas).toFixed(1)}" y="${pied - h}" width="${(pas - ecart).toFixed(1)}" height="${h}" rx="1.5" fill="${couleur}"/>`;
-  })
-  .join("");
+const total = calendrier.totalContributions.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
+const max = Math.max(...semaines, 1);
 
-const bloc = readFileSync(new URL("activite.gabarit.svg", import.meta.url), "utf8")
-  .replaceAll("{{TOTAL}}", calendrier.totalContributions.toLocaleString("fr-FR").replace(/\s/g, "\u00a0"))
-  .replace("{{DEBUT}}", mois(jours[0].date))
-  .replace("{{FIN}}", mois(jours.at(-1).date))
-  .replace("<!--BARRES-->", barres);
-writeFileSync(new URL("../blocs/activite.svg", import.meta.url), bloc);
+/* Deux largeurs : écran large et téléphone. Chaque gabarit porte les mesures de son graphique, écrites par outils/fabriquer.py. */
+for (const [gabarit, sortie] of [["activite.gabarit.svg", "../blocs/activite.svg"], ["activite-tel.gabarit.svg", "../blocs/tel/activite.svg"]]) {
+  const modele = readFileSync(new URL(gabarit, import.meta.url), "utf8");
+  const [x0, large, haut, pied, ecart] = modele.match(/<!--MESURES ([\d. ]+)-->/)[1].split(" ").map(Number);
+  const pas = (large + ecart) / semaines.length;
+  const barres = semaines
+    .map((n, i) => {
+      const h = n ? Math.max(2, Math.round((n / max) * haut)) : 2;
+      const couleur = !n ? "#1b2c52" : n >= 0.44 * max ? "#b7c9e9" : "#4f82e3";
+      return `<rect x="${(x0 + i * pas).toFixed(1)}" y="${pied - h}" width="${(pas - ecart).toFixed(1)}" height="${h}" rx="1" fill="${couleur}"/>`;
+    })
+    .join("");
+  const bloc = modele
+    .replaceAll("{{TOTAL}}", total)
+    .replace("{{DEBUT}}", mois(jours[0].date))
+    .replace("{{FIN}}", mois(jours.at(-1).date))
+    .replace(/<!--MESURES [\d. ]+-->/, "")
+    .replace("<!--BARRES-->", barres);
+  writeFileSync(new URL(sortie, import.meta.url), bloc);
+}
 console.log(`${calendrier.totalContributions} contributions, ${semaines.length} semaines.`);
