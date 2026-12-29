@@ -1,6 +1,7 @@
 /** Remplit le bloc Activité : les contributions des 12 derniers mois, une barre par semaine.
  *  Tourne chaque nuit (.github/workflows/activite.yml). À la main : JETON=<jeton> node outils/activite.mjs
- *  Le jeton est celui du compte, avec le seul droit read:user. Il ne sort que des totaux : aucun nom de dépôt. */
+ *  Sur GitHub, le jeton du dépôt suffit : le profil affiche déjà les contributions privées, en totaux.
+ *  Il ne sort que des totaux : aucun nom de dépôt. */
 import { readFileSync, writeFileSync } from "node:fs";
 
 const jeton = process.env.JETON;
@@ -9,12 +10,15 @@ if (!jeton) {
   process.exit(0);
 }
 
+/* Sur GitHub : le compte propriétaire du dépôt. À la main : le compte du jeton. */
+const compte = process.env.GITHUB_REPOSITORY_OWNER;
+const qui = compte ? `user(login:${JSON.stringify(compte)})` : "viewer";
 const reponse = await fetch("https://api.github.com/graphql", {
   method: "POST",
   headers: { authorization: `bearer ${jeton}`, "content-type": "application/json", "user-agent": "profil-activite" },
-  body: JSON.stringify({ query: "{viewer{contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date}}}}}}" }),
+  body: JSON.stringify({ query: `{compte:${qui}{contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date}}}}}}` }),
 });
-const calendrier = (await reponse.json()).data?.viewer?.contributionsCollection?.contributionCalendar;
+const calendrier = (await reponse.json()).data?.compte?.contributionsCollection?.contributionCalendar;
 if (!reponse.ok || !calendrier) throw new Error(`GitHub n'a pas répondu comme prévu (${reponse.status}).`);
 
 const semaines = calendrier.weeks.map((s) => s.contributionDays.reduce((somme, j) => somme + j.contributionCount, 0));

@@ -16,7 +16,7 @@ jobs:
       - name: Recalcule le bloc Activité
         run: node outils/activite.mjs
         env:
-          JETON: ${{ secrets.PROFIL_JETON }}
+          JETON: ${{ github.token }}
       - name: Enregistre s'il a changé
         run: |
           git diff --quiet -- blocs/activite.svg && exit 0
