@@ -2,7 +2,7 @@
 
 # Kaio Araujo
 
-### RevOps Engineer & IA · Freelance · Orléans
+### RevOps Engineer & IA · Freelance
 
 Je mets l'IA au travail dans vos équipes commerciales, marketing et service client. Je commence par le CRM et les process, ensuite je branche l'IA.
 
