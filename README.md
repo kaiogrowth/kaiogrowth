@@ -23,12 +23,14 @@
 
 Développeur, puis Growth, puis Head of Growth, aujourd'hui RevOps Engineer & IA.
 
+### Mes deux livres blancs
+
+<p><a href="https://www.kaioaraujo.fr/livres-blancs/le-bowtie-pour-les-pme-b2b"><picture><source media="(max-width: 600px)" srcset="blocs/livre-bowtie-tel.svg"><img src="blocs/livre-bowtie.svg" width="50%" alt="Le Bowtie pour les PME B2B : où votre revenu se perd. PDF, 19 pages."></picture></a><a href="https://www.kaioaraujo.fr/livres-blancs/le-revops-de-zero-a-operationnel"><picture><source media="(max-width: 600px)" srcset="blocs/livre-revops-tel.svg"><img src="blocs/livre-revops.svg" width="50%" alt="Le RevOps, de zéro à opérationnel. Relier marketing, ventes et suivi client. PDF, 182 pages."></picture></a></p>
+
 ### Mon activité sur GitHub
 
 <picture><source media="(max-width: 600px)" srcset="blocs/activite-tel.svg"><img src="blocs/activite.svg" width="100%" alt="Mes contributions sur GitHub des 12 derniers mois, une barre par semaine"></picture>
 
-### Me suivre
+### Me retrouver
 
-<p><a href="https://www.instagram.com/kaioaraujo_ops/"><picture><source media="(max-width: 600px)" srcset="blocs/lien-instagram-tel.svg"><img src="blocs/lien-instagram.svg" width="50%" alt="Instagram"></picture></a><a href="https://x.com/kaioaraujo_ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-x-tel.svg"><img src="blocs/lien-x.svg" width="50%" alt="X"></picture></a><a href="https://www.linkedin.com/in/kaioaraujo-ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-linkedin-tel.svg"><img src="blocs/lien-linkedin.svg" width="50%" alt="LinkedIn"></picture></a></p>
-
-Mon site : [kaioaraujo.fr](https://www.kaioaraujo.fr)
+<p><a href="https://www.instagram.com/kaioaraujo_ops/"><picture><source media="(max-width: 600px)" srcset="blocs/lien-instagram-tel.svg"><img src="blocs/lien-instagram.svg" width="50%" alt="Instagram"></picture></a><a href="https://x.com/kaioaraujo_ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-x-tel.svg"><img src="blocs/lien-x.svg" width="50%" alt="X"></picture></a><a href="https://www.linkedin.com/in/kaioaraujo-ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-linkedin-tel.svg"><img src="blocs/lien-linkedin.svg" width="50%" alt="LinkedIn"></picture></a><a href="https://www.kaioaraujo.fr"><picture><source media="(max-width: 600px)" srcset="blocs/lien-site-tel.svg"><img src="blocs/lien-site.svg" width="50%" alt="Mon site, kaioaraujo.fr"></picture></a></p>

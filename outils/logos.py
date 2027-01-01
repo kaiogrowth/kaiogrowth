@@ -19,6 +19,7 @@ LOGOS = {
     "Muse": (_f("n-muse.svg"), False, .68), "Grok Bot": (_f("grokbot.png"), True, 1), "OpenBot": (_f("openbot.png"), True, 1.27), "Rerun": (_f("rerun.png"), True, 1), "Higgsfield": (_f("higgsfield.png"), True, 1.08), "T3 Code": (_f("n-t3logo.svg"), True, 1.04),
     "React": (_f("n-react_light.svg"), False, .7), "Next.js": (_f("n-nextjs_icon_dark.svg"), False, .72), "Supabase": (_f("n-supabase.svg"), False, .6), "PostgreSQL": (_f("n-postgresql.svg"), False, .7), "Tailscale": (_si("tailscale", "#141414"), False, .56),
     "Treg": (_f("treg.svg"), True, 1), "Apify": (_f("apify.svg"), False, .7), "Aside": (_f("aside.png"), True, 1.25),
+    "Mon site": (_f("kaio-araujo.svg"), True, 1),
     "YouTube": (_f("n-youtube.svg"), False, .7), "Instagram": (_f("n-instagram-icon.svg"), True, 1.03), "X": (_f("n-x.svg"), False, .5),
     "Google Cloud": (_f("google-cloud.svg"), False, .68), "Cloudflare": (_f("cloudflare.svg"), False, .74), "Slack": (_f("slack.svg"), False, .6), "Notion": (_f("notion.svg"), False, .62),
 }

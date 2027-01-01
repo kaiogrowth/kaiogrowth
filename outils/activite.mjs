@@ -37,7 +37,7 @@ for (const [gabarit, sortie] of [["activite.gabarit.svg", "../blocs/activite.svg
     .map((n, i) => {
       const h = n ? Math.max(2, Math.round((n / max) * haut)) : 2;
       const couleur = !n ? "#1b2c52" : n >= 0.44 * max ? "#b7c9e9" : "#4f82e3";
-      return `<rect x="${(x0 + i * pas).toFixed(1)}" y="${pied - h}" width="${(pas - ecart).toFixed(1)}" height="${h}" rx="1" fill="${couleur}"/>`;
+      return `<rect class="b" style="--d:${(i * 0.045).toFixed(2)}s;--c:${couleur}" x="${(x0 + i * pas).toFixed(1)}" y="${pied - h}" width="${(pas - ecart).toFixed(1)}" height="${h}" rx="1" fill="${couleur}"/>`;
     })
     .join("");
   const bloc = modele

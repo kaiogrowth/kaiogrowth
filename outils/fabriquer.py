@@ -1,4 +1,5 @@
-"""Fabrique les images du profil. Rien ne bouge : aucune animation.
+"""Fabrique les images du profil. Deux seulement bougent : le Bowtie (des points de lumière suivent les fils) et l'activité (une onde passe sur les barres).
+Tout s'arrête si le visiteur a demandé moins de mouvement.
 Un README GitHub n'accepte ni JavaScript ni police externe, donc police et logos sont dans chaque fichier.
 À relancer après un changement : uv run --with fonttools --with brotli outils/fabriquer.py, puis JETON=<jeton> node outils/activite.mjs
 Chaque image existe en deux largeurs : 846 px, et 360 px pour un téléphone (fichiers « -tel »). Le README.md s'écrit à la main."""
@@ -13,6 +14,18 @@ def nommees(b, noms, x, y, t, pas, couleur, taille=11, bord="#d5dff2"):
         b.texte(x + i * pas + pas / 2, y + t + 15, n, taille, g=500, couleur=couleur, ancre="middle")
 
 # ---- Le Bowtie, étape par étape.
+FILS = [(-.82, .5), (.3, -.7), (-.35, .85), (.9, -.2), (-.6, -.9), (.62, .3), (.05, .68), (-.12, -.45)]  # départ et arrivée de chaque point, de -1 (un bord du faisceau) à 1 (l'autre)
+CSS_FILS = ("@keyframes file{to{stroke-dashoffset:var(--o)}}@keyframes souffle{0%,100%{opacity:.15}50%{opacity:.8}}"
+            ".p{animation:file 11s linear infinite}.n{animation:souffle 5.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.p,.n{display:none}}")
+def lumieres(chemin, cx, cy, r):
+    """Huit points qui suivent les fils, chacun avec sa traîne, et le nœud qui respire. `chemin` trace un fil à partir de son départ et de son arrivée."""
+    s = f'<radialGradient id="n"><stop offset="0" stop-color="#dfeaff" stop-opacity=".85"/><stop offset=".3" stop-color="#7aa5f5" stop-opacity=".35"/><stop offset="1" stop-color="#7aa5f5" stop-opacity="0"/></radialGradient><circle class="n" cx="{cx}" cy="{cy}" r="{r}" fill="url(#n)"/>'
+    for i, (a, z) in enumerate(FILS):
+        d = chemin(a, z); duree = (11, 13.5, 12, 15, 12.5, 14, 10.5, 13)[i]; t = f'style="animation-duration:{duree}s;animation-delay:-{i * .382 % 1 * duree:.1f}s'
+        # La traîne s'estompe : quatre traits de plus en plus courts et vifs, puis le point. Tous finissent au même endroit.
+        for long, large, force, teinte in ((8, .9, .16, "#9cc0ff"), (5.5, 1, .2, "#9cc0ff"), (3.2, 1.1, .28, "#b9d3ff"), (1.5, 1.3, .45, "#dbe8ff"), (0, 2.5, 1, "#fff")):
+            s += f'<path class="p" d="{d}" pathLength="100" fill="none" stroke="{teinte}" stroke-opacity="{force}" stroke-width="{large}"{" stroke-linecap=" + chr(34) + "round" + chr(34) if not long else ""} stroke-dasharray="{long} {100 - long}" stroke-dashoffset="{100 + long}" {t};--o:{long}"/>'
+    return s
 ETAPES = [
     ("Découverte", "Awareness", "Repérer les comptes qui montrent un intérêt", ["LinkedIn", "Pipecorn"]),
     ("Compréhension", "Education", "Enrichir, noter et attribuer chaque lead", ["Clay", "Cargo"]),
@@ -25,9 +38,10 @@ ETAPES = [
 TITRE_B = "Le Bowtie en sept étapes, avec ce que je construis et les outils que j’utilise à chacune"
 def bowtie():
     l, h, m = 846, 496, 17; c = (l - 2 * m) / 7
-    b = Bloc(h, TITRE_B, largeur=l)
+    b = Bloc(h, TITRE_B, largeur=l); b.css = CSS_FILS
+    fils = lumieres(lambda a, z: f"M0 {193 + a * 104:.1f}Q280 {193 + a * 5:.1f} 423 {193 + (a + z) * 2:.1f}Q566 {193 + z * 5:.1f} 846 {193 + z * 104:.1f}", 423, 193, 84)
     b.ajouter(f'<defs><clipPath id="c"><rect width="{l}" height="{h}" rx="12"/></clipPath><linearGradient id="v" x2="0" y2="1"><stop offset="0" stop-color="#040917"/><stop offset=".2" stop-color="#040917" stop-opacity="0"/><stop offset=".8" stop-color="#040917" stop-opacity="0"/><stop offset="1" stop-color="#040917"/></linearGradient></defs>'
-              f'<g clip-path="url(#c)"><rect width="{l}" height="{h}" fill="#040917"/><image href="{img("couche.jpg")}" x="0" y="48" width="{l}" height="290" preserveAspectRatio="none"/><rect y="48" width="{l}" height="290" fill="url(#v)"/></g>')
+              f'<g clip-path="url(#c)"><rect width="{l}" height="{h}" fill="#040917"/><image href="{img("couche.jpg")}" x="0" y="48" width="{l}" height="290" preserveAspectRatio="none"/>{fils}<rect y="48" width="{l}" height="290" fill="url(#v)"/></g>')
     for i, (fr, en, quoi, outils) in enumerate(ETAPES):
         x = m + i * c; milieu = x + c / 2
         if i: b.ajouter(f'<path d="M{x:.1f} 28V{h - 28}" stroke="#b7c9e9" stroke-opacity=".13"/>')
@@ -37,9 +51,10 @@ def bowtie():
             b.texte(milieu, 336 + k * 18, ligne, 13, couleur="#dbe5f7", ancre="middle")
         nommees(b, outils, milieu - 54, 420, 32, 54, "#a9b8d6", bord="#ffffff")
     b.ecrire(BLOCS / "bowtie.svg")
-    l, pas = 360, 112; h = 7 * pas + 24; b = Bloc(h, TITRE_B, largeur=l)
+    l, pas = 360, 112; h = 7 * pas + 24; b = Bloc(h, TITRE_B, largeur=l); b.css = CSS_FILS
+    fils = lumieres(lambda a, z: f"M{57 + a * 66:.1f} 0Q{57 + a * 4:.1f} 270 {57 + (a + z):.1f} 401Q{57 + z * 4:.1f} 532 {57 + z * 66:.1f} {h}", 57, 401, 60)
     b.ajouter(f'<defs><clipPath id="c"><rect width="{l}" height="{h}" rx="12"/></clipPath><linearGradient id="v"><stop offset="0" stop-color="#040917" stop-opacity="0"/><stop offset=".7" stop-color="#040917" stop-opacity="0"/><stop offset="1" stop-color="#040917"/></linearGradient></defs>'
-              f'<g clip-path="url(#c)"><rect width="{l}" height="{h}" fill="#040917"/><image href="{img("debout.jpg")}" x="-38" y="0" width="190" height="{h}" preserveAspectRatio="none"/><rect x="0" width="152" height="{h}" fill="url(#v)"/></g>')
+              f'<g clip-path="url(#c)"><rect width="{l}" height="{h}" fill="#040917"/><image href="{img("debout.jpg")}" x="-38" y="0" width="190" height="{h}" preserveAspectRatio="none"/>{fils}<rect x="0" width="152" height="{h}" fill="url(#v)"/></g>')
     for i, (fr, en, quoi, outils) in enumerate(ETAPES):
         y = 12 + i * pas
         if i: b.ajouter(f'<path d="M132 {y}H{l - 16}" stroke="#b7c9e9" stroke-opacity=".13"/>')
@@ -81,10 +96,12 @@ def panneau():
             y += 4
         b.h = y; b.corps.insert(0, f'<rect width="360" height="{y}" fill="{fond}"/>'); b.ecrire(BLOCS / f"outils-{theme}-tel.svg")
 
-# ---- L'activité : un gabarit, rempli chaque nuit par outils/activite.mjs.
+# ---- L'activité : un gabarit, rempli chaque nuit par outils/activite.mjs, qui donne à chaque barre son retard (--d) et sa couleur (--c).
+CSS_BARRES = ("@keyframes pousse{from{transform:scaleY(0)}}@keyframes onde{0%,15%,to{fill:var(--c)}5%{fill:#f2f7ff}}"
+              ".b{transform-box:fill-box;transform-origin:bottom;animation:pousse .8s cubic-bezier(.2,.7,.2,1) var(--d) backwards,onde 9s linear calc(2s + var(--d)) infinite}@media (prefers-reduced-motion:reduce){.b{animation:none}}")
 def activite_courte():
     for l, m, sortie in ((846, 24, "activite.gabarit.svg"), (360, 20, "activite-tel.gabarit.svg")):
-        tel = l == 360; h = 128 if tel else 96; b = Bloc(h, "Activité sur GitHub : {{TOTAL}} contributions en 12 mois, une barre par semaine.", largeur=l); b.carte(rayon=12)
+        tel = l == 360; h = 128 if tel else 96; b = Bloc(h, "Activité sur GitHub : {{TOTAL}} contributions en 12 mois, une barre par semaine.", largeur=l); b.css = CSS_BARRES; b.carte(rayon=12)
         x0, haut, pied = (m, 40, 96) if tel else (216, 46, 66)
         b.texte(m, 37 if tel else 47, "{{TOTAL}}", 24 if tel else 30, g=600, approche=-.015, jeu="0123456789\u00a0")
         if tel: b.texte(l - m, 35, "contributions en 12 mois", 13, couleur="#a9b8d6", ancre="end")
@@ -96,7 +113,7 @@ def activite_courte():
 # ---- Les cartes des réseaux.
 # YouTube : à remettre en tête quand la chaîne existe, avec son lien dans le README : ("youtube", "YouTube", "@kaioaraujo", "Des vidéos longues et des Shorts")
 RESEAUX = [("instagram", "Instagram", "@kaioaraujo_ops", "Les formats courts et les coulisses"),
-           ("x", "X", "@kaioaraujo_ops", "Ce que je construis, au jour le jour"), ("linkedin", "LinkedIn", "kaioaraujo-ops", "Mes analyses RevOps et GTM")]
+           ("x", "X", "@kaioaraujo_ops", "Ce que je construis, au jour le jour"), ("linkedin", "LinkedIn", "kaioaraujo-ops", "Mes analyses RevOps et GTM"), ("site", "Mon site", "kaioaraujo.fr", "Ma méthode, mes projets et mes articles")]
 def cartes():
     """Chaque image occupe la moitié de la ligne, sans espace entre elles : la gouttière (G) est dans l'image, côté milieu."""
     for k, (fichier, nom, compte, quoi) in enumerate(RESEAUX):
@@ -111,5 +128,22 @@ def cartes():
                 tuile(b, nom, 18, 22, 48, "#ffffff"); w = b.texte(82, 42, nom, 17, g=600, approche=-.015); b.texte(82 + w + 9, 42, compte, 13, couleur="#93a5cf"); b.texte(82, 64, quoi, 13.5, couleur="#dbe5f7")
                 b.ajouter(f'<path d="M{l - 31} 21h9v9M{l - 22} 21l-11 11" fill="none" stroke="#eaf2fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
             b.ajouter("</g>"); b.ecrire(BLOCS / f"lien-{fichier}{fin}.svg")
+# ---- Les deux livres blancs. Textes et couvertures : les pages du site.
+LIVRES = [("bowtie", ["Le Bowtie", "pour les PME B2B"], "Où votre revenu se perd", "PDF · 19 pages"), ("revops", ["Le RevOps, de zéro", "à opérationnel"], "Relier marketing, ventes et suivi client", "PDF · 182 pages")]
+def livres():
+    for k, (fichier, titre, quoi, format) in enumerate(LIVRES):
+        for L2, h, G, fin in ((423, 176, 6, ""), (180, 262, 4, "-tel")):
+            l = L2 - G; x0 = G * k; b = Bloc(h, f"Livre blanc : {' '.join(titre)}. {quoi}. {format}.", largeur=L2)
+            cl, cx, cy = (102, 18, 16) if not fin else (102, (l - 102) / 2, 16); ch = cl * 2339 / 1654
+            b.ajouter(f'<defs><clipPath id="c"><rect x="{cx}" y="{cy}" width="{cl}" height="{ch:.1f}" rx="4"/></clipPath><linearGradient id="v" x2="1" y2="1"><stop offset="0" stop-color="#0c1a3e"/><stop offset="1" stop-color="#040917"/></linearGradient></defs>'
+                      f'<g transform="translate({x0} 0)"><rect x=".5" y=".5" width="{l - 1}" height="{h - 1}" rx="11.5" fill="url(#v)" stroke="#21325c"/>'
+                      f'<image href="{img(f"livre-{fichier}.jpg")}" x="{cx}" y="{cy}" width="{cl}" height="{ch:.1f}" clip-path="url(#c)"/><rect x="{cx + .5}" y="{cy + .5}" width="{cl - 1}" height="{ch - 1:.1f}" rx="3.5" fill="none" stroke="#b7c9e9" stroke-opacity=".25"/>')
+            x, y = (142, 52) if not fin else (14, 190)
+            for i, ligne in enumerate(titre): b.texte(x, y + i * (23 if not fin else 20), ligne, 18 if not fin else 15, g=600, approche=-.015)
+            if fin: b.texte(x, y + 46, format, 13, couleur="#93a5cf")
+            else:
+                b.texte(x, y + 51, quoi, 13.5, couleur="#dbe5f7"); b.texte(x, 144, format, 13, couleur="#93a5cf")
+                b.ajouter(f'<path d="M{l - 31} 21h9v9M{l - 22} 21l-11 11" fill="none" stroke="#eaf2fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+            b.ajouter("</g>"); b.ecrire(BLOCS / f"livre-{fichier}{fin}.svg")
 if __name__ == "__main__":
-    bowtie(); panneau(); activite_courte(); cartes()
+    bowtie(); panneau(); activite_courte(); cartes(); livres()
