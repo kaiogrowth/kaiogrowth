@@ -1,41 +1,34 @@
-<p><picture><source media="(max-width: 600px)" srcset="blocs/tel/banniere.svg"><img src="blocs/banniere.svg" width="100%" alt="Le Bowtie en fils lumineux"></picture></p>
-
 # Kaio Araujo
 
-### RevOps Engineer & IA · Freelance
+**RevOps Engineer & IA.** Mon métier : faire en sorte que rien ne se perde entre le premier contact et le renouvellement. Voici ce que je construis à chaque étape, et avec quoi.
 
-Je mets l'IA au travail dans vos équipes commerciales, marketing et service client. Je commence par le CRM et les process, ensuite je branche l'IA.
+<picture><source media="(max-width: 600px)" srcset="blocs/bowtie-tel.svg"><img src="blocs/bowtie.svg" width="100%" alt="Le Bowtie en sept étapes : ce que je construis et les outils que j'utilise à chacune"></picture>
 
-<p><picture><source media="(max-width: 600px)" srcset="blocs/tel/activite.svg"><img src="blocs/activite.svg" width="100%" alt="Mon activité sur GitHub : les contributions des 12 derniers mois, une barre par semaine."></picture></p>
+<sub>D'après le [modèle Bowtie](https://winningbydesign.com/bowtie) de Winning by Design.</sub>
 
 ### Mes outils
 
-<p>
-  <img src="blocs/outil-hubspot.svg" height="36" alt="HubSpot">
-  <img src="blocs/outil-n8n.svg" height="36" alt="n8n">
-  <img src="blocs/outil-clay.svg" height="36" alt="Clay">
-  <img src="blocs/outil-cargo.svg" height="36" alt="Cargo">
-  <img src="blocs/outil-claude.svg" height="36" alt="Claude">
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="blocs/outils-sombre-tel.svg">
+  <source media="(max-width: 600px)" srcset="blocs/outils-clair-tel.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="blocs/outils-sombre.svg">
+  <img src="blocs/outils-clair.svg" width="100%" alt="Mes outils. CRM : HubSpot, Salesforce, Pipedrive, Attio, Twenty. Prospection : Clay, Cargo, Pipecorn, Apify, Treg, LinkedIn, lemlist. Automatisation : n8n. IA et agents : Claude, Codex, Dust, Muse, Grok Bot, OpenBot, Rerun, Higgsfield. Code : Python, TypeScript, React, Next.js, T3 Code. Données et réseau : PostgreSQL, Supabase, Google Cloud, BigQuery, Cloudflare, Tailscale. Au quotidien : Allo, Claap, Slack, Notion, Aside.">
+</picture>
 
-### Trois formats
+### Ma façon de travailler
 
-- **Audit** : un état des lieux de votre CRM et de vos process.
-- **Done With You** : on construit ensemble, avec un référent projet chez vous.
-- **Done For You** : je livre le résultat, sans que votre équipe ait à mettre les mains dedans.
+- **Le process avant l'outil.** Je commence par ce que les équipes font vraiment. Souvent, le bon outil est déjà là.
+- **L'IA est un moyen.** Je m'en sers là où elle fait gagner du temps, jamais pour faire joli.
+- **La documentation fait partie du travail.** L'équipe doit pouvoir reprendre le système sans moi.
 
-### Mon parcours
+Développeur, puis Growth, puis Head of Growth, aujourd'hui RevOps Engineer & IA.
 
-Software Engineer, puis Growth, puis Head of Growth, puis RevOps Engineer & IA. Plus de 40 entreprises B2B accompagnées, des startups aux PME.
+### Mon activité sur GitHub
 
-### Contact
+<picture><source media="(max-width: 600px)" srcset="blocs/activite-tel.svg"><img src="blocs/activite.svg" width="100%" alt="Mes contributions sur GitHub des 12 derniers mois, une barre par semaine"></picture>
 
-Un projet d'IA dans votre équipe commerciale ?
+### Me suivre
 
-<p>
-  <a href="https://kaioaraujo.fr"><img src="blocs/contact-site.svg" height="44" alt="kaioaraujo.fr"></a>
-  <a href="https://www.linkedin.com/in/kaioaraujo-ops"><img src="blocs/contact-linkedin.svg" height="44" alt="LinkedIn"></a>
-  <a href="mailto:hello@kaioaraujo.fr"><img src="blocs/contact-mail.svg" height="44" alt="hello@kaioaraujo.fr"></a>
-</p>
+<p><a href="https://www.instagram.com/kaioaraujo_ops/"><picture><source media="(max-width: 600px)" srcset="blocs/lien-instagram-tel.svg"><img src="blocs/lien-instagram.svg" width="50%" alt="Instagram"></picture></a><a href="https://x.com/kaioaraujo_ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-x-tel.svg"><img src="blocs/lien-x.svg" width="50%" alt="X"></picture></a><a href="https://www.linkedin.com/in/kaioaraujo-ops"><picture><source media="(max-width: 600px)" srcset="blocs/lien-linkedin-tel.svg"><img src="blocs/lien-linkedin.svg" width="50%" alt="LinkedIn"></picture></a></p>
 
-<!-- Bannière, activité et pastilles sont fabriquées par outils/fabriquer.py. L'activité est recalculée chaque nuit par outils/activite.mjs. -->
+Mon site : [kaioaraujo.fr](https://www.kaioaraujo.fr)

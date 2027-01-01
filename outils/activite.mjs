@@ -23,13 +23,13 @@ if (!reponse.ok || !calendrier) throw new Error(`GitHub n'a pas répondu comme p
 
 const semaines = calendrier.weeks.map((s) => s.contributionDays.reduce((somme, j) => somme + j.contributionCount, 0));
 const jours = calendrier.weeks.flatMap((s) => s.contributionDays);
-const mois = (date) => new Date(date).toLocaleDateString("fr-FR", { month: "short", year: "numeric", timeZone: "UTC" });
+const mois = (date) => new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(/^1 /, "1er ");
 
 const total = calendrier.totalContributions.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 const max = Math.max(...semaines, 1);
 
 /* Deux largeurs : écran large et téléphone. Chaque gabarit porte les mesures de son graphique, écrites par outils/fabriquer.py. */
-for (const [gabarit, sortie] of [["activite.gabarit.svg", "../blocs/activite.svg"], ["activite-tel.gabarit.svg", "../blocs/tel/activite.svg"]]) {
+for (const [gabarit, sortie] of [["activite.gabarit.svg", "../blocs/activite.svg"], ["activite-tel.gabarit.svg", "../blocs/activite-tel.svg"]]) {
   const modele = readFileSync(new URL(gabarit, import.meta.url), "utf8");
   const [x0, large, haut, pied, ecart] = modele.match(/<!--MESURES ([\d. ]+)-->/)[1].split(" ").map(Number);
   const pas = (large + ecart) / semaines.length;
